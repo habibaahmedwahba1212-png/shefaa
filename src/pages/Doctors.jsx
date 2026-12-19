@@ -11,7 +11,7 @@ export default function Doctors() {
     const [params] = useSearchParams()
     const [query, setQuery] = useState('')
     const [specialty, setSpecialty] = useState(params.get('specialty') || '')
-    const [city, setCity] = useState('')
+    const [city, setCity] = useState(params.get('city') || '')
 
     const results = doctors.filter(
     (d) =>

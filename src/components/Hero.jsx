@@ -1,8 +1,24 @@
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { Search, MapPin, Stethoscope, CalendarCheck, Star, Check } from 'lucide-react'
+import { specialtyList, cityList } from '../data/doctors'
 
 const perks = ['Free to use', 'Instant confirmation', 'Arabic & English']
 
 export default function Hero() {
+    const navigate = useNavigate()
+    const [specialty, setSpecialty] = useState('')
+    const [city, setCity] = useState('')
+
+    function handleSearch(e) {
+    e.preventDefault()
+    const params = new URLSearchParams()
+    if (specialty) params.set('specialty', specialty)
+    if (city) params.set('city', city)
+    const query = params.toString()
+    navigate(query ? `/doctors?${query}` : '/doctors')
+    }
+
     return (
     <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:grid-cols-2 md:py-24">
         <div>
@@ -18,33 +34,46 @@ export default function Hero() {
             Search trusted specialists, compare experience and ratings, and reserve your appointment online.
         </p>
 
-        <div className="mt-8 grid gap-3 rounded-2xl border border-line bg-white p-3 shadow-sm sm:grid-cols-[1fr_1fr_auto]">
+        <form
+            onSubmit={handleSearch}
+            className="mt-8 grid gap-3 rounded-2xl border border-line bg-white p-3 shadow-sm sm:grid-cols-[1fr_1fr_auto]"
+        >
             <label className="flex items-center gap-2 rounded-xl bg-surface px-3 py-3">
             <Stethoscope size={18} className="text-primary" />
-            <select className="w-full bg-transparent text-sm outline-none">
-                <option>All specialties</option>
-                <option>Cardiology</option>
-                <option>Dermatology</option>
-                <option>Neurology</option>
-                <option>Orthopedics</option>
+            <select
+                value={specialty}
+                onChange={(e) => setSpecialty(e.target.value)}
+                className="w-full bg-transparent text-sm outline-none"
+            >
+                <option value="">All specialties</option>
+                {specialtyList.map((s) => (
+                <option key={s} value={s}>{s}</option>
+                ))}
             </select>
             </label>
 
             <label className="flex items-center gap-2 rounded-xl bg-surface px-3 py-3">
             <MapPin size={18} className="text-primary" />
-            <select className="w-full bg-transparent text-sm outline-none">
-                <option>All cities</option>
-                <option>Cairo</option>
-                <option>Alexandria</option>
-                <option>Mansoura</option>
+            <select
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
+                className="w-full bg-transparent text-sm outline-none"
+            >
+                <option value="">All cities</option>
+                {cityList.map((c) => (
+                <option key={c} value={c}>{c}</option>
+                ))}
             </select>
             </label>
 
-            <button className="flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-medium text-white hover:bg-primary-dark">
+            <button
+            type="submit"
+            className="flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-medium text-white hover:bg-primary-dark"
+            >
             <Search size={18} />
             Search
             </button>
-        </div>
+        </form>
 
         <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink/80">
             {perks.map((perk) => (
@@ -72,16 +101,19 @@ export default function Hero() {
                 4.8
                 </div>
             </div>
-            <button className="mt-4 w-full rounded-lg bg-primary py-2 text-sm font-medium text-white hover:bg-primary-dark">
+            <Link
+                to="/doctors/1"
+                className="mt-4 block w-full rounded-lg bg-primary py-2 text-center text-sm font-medium text-white hover:bg-primary-dark"
+            >
                 Book now
-            </button>
+            </Link>
             </div>
 
             <div className="mt-4 flex items-center gap-3 rounded-2xl bg-white p-4 shadow-sm">
             <CalendarCheck className="text-primary" />
             <div>
                 <p className="text-sm font-medium text-ink">Appointment confirmed</p>
-                <p className="text-xs text-ink/60">Sunday, 10:30 AM</p>
+                    <p className="text-xs text-ink/60">Sunday, 10:30 AM</p>
             </div>
             </div>
         </div>
