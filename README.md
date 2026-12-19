@@ -1,16 +1,54 @@
-# React + Vite
+# Shefaa
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A doctor booking platform where patients can search for specialists, compare experience and ratings, and reserve appointments online.
 
-Currently, two official plugins are available:
+Status: Front-end completed. Back-end (Django REST API) is in progress.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Landing page with specialties, how-it-works and testimonials sections
+- Doctor search with live filtering by name, specialty and city
+- Doctor details page with day and time selection
+- Booking system that prevents double-booking the same time slot
+- My appointments page with cancellation confirmation
+- Sign up and login with form validation
+- Protected routes for booking and appointments
+- Fully responsive layout
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- React with Vite
+- Tailwind CSS
+- React Router
+- Lucide React icons
+- Context API for authentication state
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Getting Started
+
+    git clone https://github.com/habibaahmedwahba1212-png/shefaa.git
+    cd shefaa
+    npm install
+    npm run dev
+
+Then open http://localhost:5173 in your browser.
+
+## Roadmap
+
+- [x] Landing page
+- [x] Doctor search and filtering
+- [x] Booking flow
+- [x] Authentication UI
+- [ ] Django REST API with JWT authentication
+- [ ] Doctor dashboard
+- [ ] Arabic / English with RTL support
+- [ ] Deployment
+
+## Notes
+
+Authentication and appointments are currently stored in the browser (localStorage) for demonstration purposes. They will be replaced by a real back-end and database.
+
+## Author
+
+Habiba Ahmed Wahba
+GitHub: https://github.com/habibaahmedwahba1212-png
+LinkedIn: https://linkedin.com/in/habiba-ahmed-wahba
